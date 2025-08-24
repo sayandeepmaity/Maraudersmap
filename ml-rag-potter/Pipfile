@@ -4,7 +4,6 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-langchain = "*"
 langchain-community = "*"
 langchain-huggingface = "*"
 faiss-cpu = "*"
@@ -17,6 +16,8 @@ sentencepiece = "*"
 torch = "*"
 accelerate = ">=0.26.0"
 transformers = {extras = ["torch"], version = "*"}
+langchain = "*"
+openai = "*"
 
 [dev-packages]
 

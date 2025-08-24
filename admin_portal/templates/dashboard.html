@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .message-box {
+            margin-top: 20px;
+        }
+        .status {
+            margin-top: 10px;
+        }
+        .status span {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .status .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .upload-form {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+
+    <!-- Upload PDFs -->
+    <div class="upload-form">
+        <form action="/upload-pdf" method="post" enctype="multipart/form-data">
+            <input type="file" name="files" multiple required>
+            <button type="submit">Upload PDFs</button>
+        </form>
+    </div>
+
+    <!-- Pinecone status messages -->
+    {% if message %}
+    <div class="message-box">
+        <h3>Status:</h3>
+        <div class="status">
+            {% for line in message.split("<br>") %}
+                {% if "✅" in line %}
+                    <span class="success">{{ line }}</span><br>
+                {% elif "❌" in line %}
+                    <span class="error">{{ line }}</span><br>
+                {% else %}
+                    {{ line }}<br>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</body>
+</html>
