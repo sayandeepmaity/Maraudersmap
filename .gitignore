@@ -4,9 +4,13 @@ __pycache__/
 *.pyo
 *.pyd
 
-# Virtual environments
+# Virtual environment
 ml-venv/
 venv/
+
+# Old project backup
+ml-amar-sahayak-7/
+
 
 # Environment
 .env
